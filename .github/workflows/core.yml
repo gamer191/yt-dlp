@@ -108,5 +108,5 @@ jobs:
         coverage html
     - uses: actions/upload-artifact@v7
       with:
-        name: coverage ${{ matrix.python-version }}
+        name: coverage ${{ matrix.python-version }} ${{ matrix.os }}
         path: htmlcov

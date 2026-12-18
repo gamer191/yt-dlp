@@ -69,6 +69,7 @@ jobs:
         python -m pip install -U --require-hashes -r "bundle/requirements/pip.txt"
         python -m pip install -U --require-hashes -r "bundle/requirements/test.txt"
         python -m pip install -U --require-hashes -r "bundle/requirements/curl-cffi.txt"
+        python -m pip install -U coverage
 
     - name: Install test requirements (PyPy)
       if: ${{ startsWith(matrix.python-version, 'pypy') }}
@@ -77,6 +78,7 @@ jobs:
         # See https://github.com/actions/setup-python/issues/1348
         python -m pip install -U --require-hashes -r "bundle/requirements/test.txt"
         python -m pip install -U --require-hashes -r "bundle/requirements/default.txt"
+        python -m pip install -U coverage
 
     - name: Run tests
       timeout-minutes: 15
@@ -102,4 +104,4 @@ jobs:
           flags+=(--flaky)
         fi
         python3 -m yt_dlp -v || true  # Print debug head
-        python3 -m devscripts.run_tests "${flags[@]}" --pytest-args '--reruns 2 --reruns-delay 3.0' core
+        coverage run -m devscripts.run_tests "${flags[@]}" --pytest-args '--reruns 2 --reruns-delay 3.0' core

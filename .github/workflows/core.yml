@@ -105,3 +105,8 @@ jobs:
         fi
         python3 -m yt_dlp -v || true  # Print debug head
         coverage run -m devscripts.run_tests "${flags[@]}" --pytest-args '--reruns 2 --reruns-delay 3.0' core
+        coverage html
+    - uses: actions/upload-artifact@v7
+      with:
+        name: coverage ${{ matrix.python-version }}
+        path: htmlcov

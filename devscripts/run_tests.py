@@ -43,7 +43,7 @@ def run_tests(*tests, pattern=None, ci=False, flaky: bool | None = None):
     run_flaky = flaky or (flaky is None and not ci)
 
     pytest_args = args.pytest_args or os.getenv('HATCH_TEST_ARGS', '')
-    arguments = ['coverage', 'run', '-m', 'pytest', '-Werror', '--tb=short', *shlex.split(pytest_args)]
+    arguments = ['coverage', 'run', '--source', 'yt_dlp', '-m', 'pytest', '-Werror', '--tb=short', *shlex.split(pytest_args)]
     if ci:
         arguments.append('--color=yes')
     if pattern:
